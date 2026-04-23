@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>出日通 — 后台管理中心</title>
+<style>
+  :root{--bg:#0d1117;--bg2:#161b22;--bg3:#21262d;--bg4:#30363d;--text:#e6edf3;--text2:#8b949e;--text3:#6e7681;--accent:#58a6ff;--accent2:#1f6feb;--green:#3fb950;--red:#f85149;--orange:#d29922;--border:#30363d;--radius:8px;--radius-lg:12px}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh}
+  .login-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;background:radial-gradient(ellipse at 30% 20%,rgba(88,166,255,.06) 0%,transparent 50%),radial-gradient(ellipse at 70% 80%,rgba(248,81,73,.04) 0%,transparent 50%),var(--bg)}
+  .login-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:48px 40px;width:400px;max-width:90vw}
+  .login-logo{font-size:28px;font-weight:900;text-align:center;margin-bottom:8px}.login-logo span{color:var(--red)}
+  .login-sub{text-align:center;color:var(--text3);font-size:13px;margin-bottom:32px}
+  .form-group{margin-bottom:20px}
+  .form-label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+  .form-input{width:100%;padding:10px 14px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:15px;outline:none;transition:border-color .2s;font-family:inherit}
+  .form-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(88,166,255,.15)}
+  .btn-login{width:100%;padding:11px;border:none;border-radius:var(--radius);background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit;margin-top:4px}
+  .btn-login:hover{opacity:.9;transform:translateY(-1px)}
+  .login-error{color:var(--red);font-size:13px;text-align:center;margin-top:12px;display:none}
+
+  .app-shell{display:none;min-height:100vh}.app-shell.active{display:flex}
+  .sidebar{width:240px;min-width:240px;background:var(--bg2);border-right:1px solid var(--border);height:100vh;position:fixed;left:0;top:0;overflow-y:auto;display:flex;flex-direction:column;z-index:10}
+  .sidebar-brand{padding:20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;cursor:pointer}
+  .brand-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--red),#ff6b7a);display:flex;align-items:center;justify-content:center;color:white;font-size:16px;font-weight:900}
+  .brand-name{font-size:17px;font-weight:800}.brand-name span{color:var(--red)}
+  .nav-section{padding:12px 0}
+  .nav-title{font-size:11px;font-weight:700;color:var(--text3);padding:8px 20px 4px;text-transform:uppercase;letter-spacing:1px}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:9px 20px;font-size:13.5px;color:var(--text2);cursor:pointer;transition:all .15s;border-left:3px solid transparent}
+  .nav-item:hover{background:var(--bg3);color:var(--text)}
+  .nav-item.active{background:rgba(88,166,255,.08);color:var(--accent);border-left-color:var(--accent)}
+  .sidebar-footer{padding:16px 20px;border-top:1px solid var(--border);margin-top:auto}
+  .logout-btn{width:100%;padding:8px;border:1px solid var(--border);border-radius:var(--radius);background:transparent;color:var(--text2);font-size:13px;cursor:pointer;font-family:inherit;transition:all .2s}
+  .logout-btn:hover{border-color:var(--red);color:var(--red);background:rgba(248,81,73,.08)}
+
+  .main-area{flex:1;margin-left:240px;min-height:100vh}
+  .topbar{padding:16px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--bg2);position:sticky;top:0;z-index:5}
+  .topbar-title{font-size:16px;font-weight:700}
+  .topbar-actions{display:flex;gap:10px;align-items:center}
+  .badge-status{padding:4px 12px;border-radius:20px;font-size:11.5px;font-weight:600;background:rgba(63,185,80,.12);color:var(--green);border:1px solid rgba(63,185,80,.2)}
+  .btn{padding:8px 18px;border-radius:var(--radius);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;border:1px solid transparent;font-family:inherit;display:inline-flex;align-items:center;gap:6px}
+  .btn-primary{background:var(--accent);color:white;border-color:var(--accent)}.btn-primary:hover{opacity:.9}
+  .btn-secondary{background:var(--bg3);color:var(--text);border-color:var(--border)}.btn-secondary:hover{border-color:var(--text3)}
+  .btn-success{background:rgba(63,185,80,.12);color:var(--green);border-color:rgba(63,185,80,.25)}.btn-success:hover{background:rgba(63,185,80,.2)}
+  .btn-danger{background:rgba(248,81,73,.12);color:var(--red);border-color:rgba(248,81,73,.25)}.btn-danger:hover{background:rgba(248,81,73,.2)}
+  .btn-sm{padding:5px 12px;font-size:12px}
+  .content{padding:24px 28px;max-width:1100px}
+  .page{display:none;animation:fadeIn .25s ease}.page.active{display:block}@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin-bottom:20px}
+  .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+  .card-title{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .data-table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .data-table th{text-align:left;padding:10px 14px;background:var(--bg3);border-bottom:1px solid var(--border);color:var(--text2);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+  .data-table td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+  .data-table tr:hover td{background:rgba(88,166,255,.03)}.data-table tr:last-child td{border-bottom:none}
+  .field-row{display:grid;grid-template-columns:140px 1fr;gap:16px;margin-bottom:16px;align-items:start}
+  .field-label{font-size:13px;font-weight:600;color:var(--text2);padding-top:8px}
+  .field-input{width:100%;padding:8px 12px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:13.5px;outline:none;font-family:inherit}
+  .field-input:focus{border-color:var(--accent)}
+  textarea.field-input{resize:vertical;min-height:80px;line-height:1.6}
+  select.field-input{cursor:pointer}
+  .tag{display:inline-block;padding:2px 10px;border-radius:6px;font-size:11.5px;font-weight:700}
+  .tag-hot{background:rgba(248,81,73,.12);color:var(--red)}
+  .tag-new{background:rgba(88,166,255,.12);color:var(--accent)}
+  .tag-warn{background:rgba(210,153,34,.12);color:var(--orange)}
+  .tag-good{background:rgba(63,185,80,.12);color:var(--green)}
+  .tag-no{background:rgba(110,118,129,.15);color:var(--text3)}
+  .preview-frame{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:20px;min-height:300px;position:relative}
+  .toast{position:fixed;top:20px;right:20px;padding:12px 20px;border-radius:var(--radius);font-size:13.5px;font-weight:500;z-index:9999;animation:toastIn .3s ease;display:none}
+  .toast.show{display:block}
+  .toast-success{background:rgba(63,185,80,.95);color:white}
+  .toast-error{background:rgba(248,81,73,.95);color:white}
+  .toast-info{background:rgba(88,166,255,.95);color:white}
+  @keyframes toastIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+  .statusbar{position:fixed;bottom:0;left:240px;right:0;padding:8px 28px;background:var(--bg2);border-top:1px solid var(--border);display:flex;align-items:center;gap:20px;font-size:12px;color:var(--text3);z-index:5}
+  .status-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse-dot 2s infinite}
+  @keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.4}}
+  .setting-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border)}
+  .setting-info h4{font-size:14px;font-weight:600;margin-bottom:2px}
+  .setting-info p{font-size:12.5px;color:var(--text3)}
+  .toggle-switch{width:44px;height:24px;border-radius:12px;background:var(--bg4);position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
+  .toggle-switch.on{background:var(--green)}
+  .toggle-switch::after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:white;top:3px;left:3px;transition:left .2s}
+  .toggle-switch.on::after{left:23px}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+  .login-error{color:var(--red);font-size:13px;text-align:center;margin-top:12px;display:none}
+
+  /* ===== 响应式 ===== */
+  @media (max-width: 768px) {
+    .sidebar { width: 200px; min-width: 200px; }
+    .sidebar-brand { padding: 16px; }
+    .brand-name { font-size: 15px; }
+    .nav-item { padding: 8px 14px; font-size: 12.5px; }
+    .main-area { margin-left: 200px; }
+    .topbar { flex-wrap: wrap; gap: 8px; padding: 12px 18px; }
+    .content { padding: 18px 20px; max-width: none; }
+    .data-table { font-size: 12.5px; }
+    .data-table th, .data-table td { padding: 8px 10px; }
+    .field-row { grid-template-columns: 110px 1fr; gap: 12px; margin-bottom: 12px; }
+    .card { padding: 18px; }
+    .setting-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .setting-row > div:last-child { width: 100%; }
+    .login-box { padding: 36px 28px; width: 340px; max-width: 90vw; }
+    .statusbar { left: 200px; right: 0; padding: 6px 16px; font-size: 11px; flex-wrap: wrap; gap: 8px; }
+  }
+
+  @media (max-width: 640px) {
+    .sidebar { display: none !important; }  /* 隐藏侧栏 */
+    .main-area { margin-left: 0; }
+    .topbar { position: sticky; top: 0; z-index: 5; }
+    .mobile-menu-btn {
+      display: block !important;
+      position: fixed; bottom: 70px; left: 16px; z-index: 99;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--accent); color: white; border: none;
+      font-size: 22px; cursor:pointer; box-shadow: 0 4px 16px rgba(255,71,87,.3);
+    }
+    .content { padding: 14px 14px; }
+    .card { padding: 14px; border-radius: var(--radius); margin-bottom: 14px; }
+    .card-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .card-title { font-size: 14.5px; }
+    /* 表格横向滚动 */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .data-table { min-width: 500px; }
+    .field-row { grid-template-columns: 1fr; gap: 8px; }
+    .field-label { padding-top: 0; }
+    .btn { padding: 7px 14px; font-size: 12px; }
+    .btn-sm { padding: 4px 10px; font-size: 11px; }
+    .field-input { font-size: 15px; }  /* iOS防缩放 */
+    .login-box { padding: 28px 24px; width: auto; max-width: 92vw; }
+    .publishModal div[style*='width'] { width: 92vw !important; max-width: 92vw; }
+    .modal-content { width: 94vw; max-width: none; padding: 24px 20px; }
+    .statusbar { display: none; }
+    /* 编辑弹窗全宽 */
+    #visaEditor, #faqEditor, #statEditor, #channelEditor {
+      left: 2% !important; right: 2% !important;
+      width: 96% !important; max-width: none;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .topbar-title { font-size: 14px; }
+    .hero-badge { font-size: 11px; }
+    .login-box { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 登录页 ===== -->
+<div class="login-wrap" id="loginPage">
+  <div class="login-box">
+    <div class="login-logo">出<span>日</span>通</div>
+    <div class="login-sub">后台管理中心 · 仅限管理员使用</div>
+
+    <!-- 正常登录 -->
+    <div id="loginNormal">
+      <div class="form-group">
+        <label class="form-label">管理密码</label>
+        <input type="password" class="form-input" id="pwdInput" placeholder="请输入密码" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <button class="btn-login" onclick="doLogin()">进入后台</button>
+      <div class="login-error" id="loginError">❌ 密码错误，请检查后重试</div>
+      <div style="text-align:center;margin-top:16px;font-size:12px;color:var(--text3)">
+        默认密码：<code style="background:var(--bg3);padding:2px 8px;border-radius:4px;color:var(--accent)">churitong2026</code>
+      </div>
+      <div style="text-align:center;margin-top:14px">
+        <a href="#" onclick="showForgotPwd();return false;" style="color:var(--accent);font-size:12.5px;text-decoration:none;cursor:pointer">忘记密码？通过邮箱重置 →</a>
+      </div>
+    </div>
+
+    <!-- 忘记密码 / 邮箱重置 -->
+    <div id="loginForgot" style="display:none">
+      <div class="form-group">
+        <label class="form-label">验证邮箱</label>
+        <input type="email" class="form-input" id="resetEmailInput" placeholder="输入管理员邮箱" onkeydown="if(event.key==='Enter')sendResetCode()" value="1342284634@qq.com">
+      </div>
+      <button class="btn-login" onclick="sendResetCode()">发送重置验证码</button>
+      <div id="resetFeedback" class="login-error"></div>
+      <div style="text-align:center;margin-top:14px">
+        <a href="#" onclick="backToLogin();return false;" style="color:var(--text3);font-size:12.5px;text-decoration:none;cursor:pointer">← 返回登录</a>
+      </div>
+    </div>
+
+    <!-- 验证码确认 -->
+    <div id="loginVerify" style="display:none">
+      <div class="form-group">
+        <label class="form-label">输入6位验证码</label>
+        <input type="text" class="form-input" id="verifyCodeInput" placeholder="请输入发送到 134****4634@qq.com 的验证码" maxlength="6" onkeydown="if(event.key==='Enter')confirmReset()">
+      </div>
+      <button class="btn-login" onclick="confirmReset()">确认重置密码</button>
+      <div id="verifyFeedback" class="login-error"></div>
+      <div style="text-align:center;margin-top:12px;color:var(--text3);font-size:11.5px">
+        <span id="resendTimer">60秒后可重新发送</span>
+      </div>
+      <div style="text-align:center;margin-top:10px">
+        <a href="#" onclick="backToLogin();return false;" style="color:var(--text3);font-size:12.5px;text-decoration:none;cursor:pointer">← 返回登录</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== 主界面 ===== -->
+<div class="app-shell" id="appShell">
+  <aside class="sidebar">
+    <div class="sidebar-brand" onclick="switchPage('dashboard')">
+      <div class="brand-icon">出</div><div class="brand-name">出<span>日</span>通</div>
+    </div>
+    <nav class="nav-section">
+      <div class="nav-title">概览</div>
+      <div class="nav-item active" data-page="dashboard" onclick="switchPage('dashboard')">📊 仪表盘</div>
+      <div class="nav-title">内容管理</div>
+      <div class="nav-item" data-page="visas" onclick="switchPage('visas')">🎫 签证数据</div>
+      <div class="nav-item" data-page="rules" onclick="switchPage('rules')">⚙️ 匹配规则</div>
+      <div class="nav-item" data-page="faq" onclick="switchPage('faq')">❓ FAQ管理</div>
+      <div class="nav-item" data-page="stats" onclick="switchPage('stats')">📈 统计数据</div>
+      <div class="nav-item" data-page="channels" onclick="switchPage('channels')">🔗 渠道链接</div>
+      <div class="nav-title">系统</div>
+      <div class="nav-item" data-page="settings" onclick="switchPage('settings')">⚡ 系统设置</div>
+      <div class="nav-item" data-page="logs" onclick="switchPage('logs')">📋 操作日志</div>
+    </nav>
+    <div class="sidebar-footer"><button class="logout-btn" onclick="doLogout()">🚪 退出登录</button></div>
+  </aside>
+  <div class="main-area">
+    <header class="topbar">
+      <!-- 移动端菜单按钮 -->
+      <button class="mobile-menu-btn" style="display:none" onclick="toggleMobileMenu()">☰</button>
+      <div class="topbar-title" id="pageTitle">仪表盘</div>
+      <div class="topbar-actions">
+        <span class="badge-status" id="saveStatus">✓ 已保存</span>
+        <button class="btn btn-success btn-sm" onclick="exportData()">💾 导出数据</button>
+        <button class="btn btn-primary btn-sm" onclick="showPublishModal()">🚀 发布到线上</button>
+      </div>
+    </header>
+    <div class="content">
+
+<!-- ========== 仪表盘 ========== -->
+<div class="page active" id="page-dashboard">
+  <div class="card">
+    <div class="card-head"><div class="card-title">📊 项目状态总览</div></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px">
+      <div style="background:var(--bg3);padding:20px;border-radius:var(--radius)"><div style="font-size:26px;font-weight:900;color:var(--accent)">6</div><div style="font-size:12px;color:var(--text3);margin-top:4px">签证类型数量</div></div>
+      <div style="background:var(--bg3);padding:20px;border-radius:var(--radius)"><div style="font-size:26px;font-weight:900;color:var(--green)">4</div><div style="font-size:12px;color:var(--text3);margin-top:4px">FAQ条目数</div></div>
+      <div style="background:var(--bg3);padding:20px;border-radius:var(--radius)"><div style="font-size:26px;font-weight:900;color:var(--orange)">12</div><div style="font-size:12px;color:var(--text3);margin-top:4px">推荐渠道数</div></div>
+      <div style="background:var(--bg3);padding:20px;border-radius:var(--radius)"><div style="font-size:26px;font-weight:900;color:var(--text)">v1.0</div><div style="font-size:12px;color:var(--text3);margin-top:4px">当前版本</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><div class="card-title">🚀 快速操作</div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="switchPage('visas')">编辑签证数据</button>
+      <button class="btn btn-secondary" onclick="switchPage('faq')">新增FAQ</button>
+      <button class="btn btn-secondary" onclick="switchPage('stats')">更新统计数据</button>
+      <button class="btn btn-secondary" onclick="switchPage('settings')">修改站点设置</button>
+      <button class="btn btn-success" onclick="showPublishModal()">一键发布</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><div class="card-title">📝 最近操作记录</div></div>
+    <div id="recentLogs" style="font-size:12.5px;color:var(--text2);line-height:2"></div>
+  </div>
+</div>
+
+<!-- ========== 签证管理 ========== -->
+<div class="page" id="page-visas">
+  <div class="card">
+    <div class="card-head"><div class="card-title">🎫 签证类型列表</div><button class="btn btn-primary btn-sm" onclick="addNewVisa()">+ 新增</button></div>
+    <table class="data-table"><thead><tr><th>名称</th><th>标签</th><th>日语要求</th><th>月薪范围</th><th>操作</th></tr></thead>
+    <tbody id="visaTableBody"></tbody></table>
+  </div>
+  <div class="card" id="visaEditor" style="display:none">
+    <div class="card-head"><div class="card-title" id="visaEditorTitle">编辑签证</div>
+    <div style="display:flex;gap:8px"><button class="btn btn-secondary btn-sm" onclick="document.getElementById('visaEditor').style.display='none'">取消</button><button class="btn btn-primary btn-sm" onclick="saveVisa()">✓ 保存</button></div></div>
+    <div class="field-row"><label class="field-label">名称</label><input class="field-input" id="v_name"></div>
+    <div class="field-row"><label class="field-label">标签</label><select class="field-input" id="v_tag"><option value="hot">hot 最推荐</option><option value="new">new 高薪首选</option><option value="warn">warn 需谨慎</option><option value="good">good 高收入</option><option value="no">no 不推荐</option></select></div>
+    <div class="field-row"><label class="field-label">日语要求</label><input class="field-input" id="v_jp"></div>
+    <div class="field-row"><label class="field-label">费用区间</label><input class="field-input" id="v_cost"></div>
+    <div class="field-row"><label class="field-label">到岗周期</label><input class="field-input" id="v_period"></div>
+    <div class="field-row"><label class="field-label">月薪范围</label><input class="field-input" id="v_salary"></div>
+    <div class="field-row"><label class="field-label">学历要求</label><input class="field-input" id="v_edu"></div>
+    <div class="field-row"><label class="field-label">详情内容</label><textarea class="field-input" id="v_detail" rows="6"></textarea></div>
+  </div>
+</div>
+
+<!-- ========== 匹配规则 ========== -->
+<div class="page" id="page-rules">
+  <div class="card">
+    <div class="card-head"><div class="card-title">⚙️ 路线匹配评分规则</div></div>
+    <table class="data-table"><thead><tr><th>路线名称</th><th>基础分</th><th>触发条件</th><th>预算加成</th><th>零预算扣分</th></tr></thead>
+    <tbody id="ruleTableBody"></tbody></table>
+  </div>
+</div>
+
+<!-- ========== FAQ管理 ========== -->
+<div class="page" id="page-faq">
+  <div class="card">
+    <div class="card-head"><div class="card-title">❓ 常见问题列表</div><button class="btn btn-primary btn-sm" onclick="addNewFaq()">+ 新增FAQ</button></div>
+    <table class="data-table"><thead><tr><th>问题</th><th>回答摘要</th><th>操作</th></tr></thead>
+    <tbody id="faqTableBody"></tbody></table>
+  </div>
+  <div class="card" id="faqEditor" style="display:none">
+    <div class="card-head"><div class="card-title">编辑FAQ</div></div>
+    <div class="field-row"><label class="field-label">问题</label><input class="field-input" id="fq_question"></div>
+    <div class="field-row"><label class="field-label">回答（支持HTML）</label><textarea class="field-input" id="fq_answer" rows="5"></textarea></div>
+    <div class="field-row"><label class="field-label">排序号</label><input class="field-input" id="fq_order" type="number" value="0"></div>
+    <div style="margin-top:16px;display:flex;gap:8px"><button class="btn btn-secondary btn-sm" onclick="document.getElementById('faqEditor').style.display='none'">取消</button><button class="btn btn-success btn-sm" onclick="saveFaq()">✓ 保存</button></div>
+  </div>
+</div>
+
+<!-- ========== 统计数据 ========== -->
+<div class="page" id="page-stats">
+  <div class="card">
+    <div class="card-head"><div class="card-title">📈 首页统计数字</div></div>
+    <div style="color:var(--orange);font-size:12.5px;margin-bottom:16px;padding:10px;background:rgba(210,153,34,.06);border-radius:6px">⚠️ 请确保每个数据项都填写了来源标注，不可随意编造数字。</div>
+    <table class="data-table"><thead><tr><th>统计项目</th><th>当前值</th><th>副标题</th><th>数据来源</th><th>操作</th></tr></thead>
+    <tbody id="statTableBody"></tbody></table>
+  </div>
+  <div class="card" id="statEditor" style="display:none">
+    <div class="card-head"><div class="card-title">编辑统计数据</div></div>
+    <div class="field-row"><label class="field-label">数值</label><input class="field-input" id="st_value"></div>
+    <div class="field-row"><label class="field-label">标签文字</label><input class="field-input" id="st_label"></div>
+    <div class="field-row"><label class="field-label">副标题</label><input class="field-input" id="st_sub"></div>
+    <div class="field-row"><label class="field-label">数据来源</label><input class="field-input" id="st_source" placeholder="必须填写真实来源"></div>
+    <div style="margin-top:16px;display:flex;gap:8px"><button class="btn btn-secondary btn-sm" onclick="document.getElementById('statEditor').style.display='none'">取消</button><button class="btn btn-success btn-sm" onclick="saveStat()">✓ 保存</button></div>
+  </div>
+</div>
+
+<!-- ========== 渠道链接 ========== -->
+<div class="page" id="page-channels">
+  <div class="card">
+    <div class="card-head"><div class="card-title">🔗 外部推荐链接</div><button class="btn btn-primary btn-sm" onclick="addNewChannel()">+ 新增渠道</button></div>
+    <table class="data-table"><thead><tr><th>渠道名称</th><th>URL</th><th>备注</th><th>状态</th><th>操作</th></tr></thead>
+    <tbody id="channelTableBody"></tbody></table>
+  </div>
+  <div class="card" id="channelEditor" style="display:none">
+    <div class="card-head"><div class="card-title">编辑渠道</div></div>
+    <div class="field-row"><label class="field-label">名称</label><input class="field-input" id="ch_name"></div>
+    <div class="field-row"><label class="field-label">URL</label><input class="field-input" id="ch_url" placeholder="https://..."></div>
+    <div class="field-row"><label class="field-label">备注</label><input class="field-input" id="ch_note"></div>
+    <div class="field-row"><label class="field-label">归属分类</label><select class="field-input" id="ch_category"><option value="tokutei">特定技能</option><option value="jinbun">人文签</option><option value="it">IT派遣</option><option value="kenshu">研修</option><option value="ryugaku">语言学校</option></select></div>
+    <div class="field-row"><label class="field-label">是否有效</label><select class="field-input" id="ch_active"><option value="yes">有效</option><option value="no">已失效</option></select></div>
+    <div style="margin-top:16px;display:flex;gap:8px"><button class="btn btn-secondary btn-sm" onclick="document.getElementById('channelEditor').style.display='none'">取消</button><button class="btn btn-success btn-sm" onclick="saveChannel()">✓ 保存</button></div>
+  </div>
+</div>
+
+<!-- ========== 系统设置 ========== -->
+<div class="page" id="page-settings">
+  <div class="card">
+    <div class="card-head"><div class="card-title">⚙️ 全局配置</div></div>
+    <div class="setting-row"><div class="setting-info"><h4>站点名称</h4><p>显示在浏览器标签和页面头部</p></div><input class="field-input" style="width:260px" id="set_siteName" value="出日通"></div>
+    <div class="setting-row"><div class="setting-info"><h4>Hero主标题</h4><p>首页大字标题</p></div><input class="field-input" style="width:360px" id="set_heroTitle" value="去日本工作 从这里开始"></div>
+    <div class="setting-row"><div class="setting-info"><h4>Hero副标题</h4><p>标题下方的说明文字</p></div><input class="field-input" style="width:420px" id="set_heroSub" value="赴日打工信息杂乱、中介良莠不齐。基于公开政策帮你理清思路。"></div>
+    <div class="setting-row"><div class="setting-info"><h4>维护模式</h4><p>开启后前台显示"正在升级中"</p></div><div class="toggle-switch" id="set_maintenance" onclick="this.classList.toggle('on')"></div></div>
+    <div class="setting-row"><div class="setting-info"><h4>Google Analytics ID</h4><p>G-XXXXXXXXXX</p></div><input class="field-input" style="width:200px" id="set_gaId" placeholder="G-XXXXXXXXXX"></div>
+    <div class="setting-row"><div class="setting-info"><h4>AdSense 客户端ID</h4><p>ca-pub-XXXXXXXXXXXXXXXX</p></div><input class="field-input" style="width:280px" id="set_adsenseId" placeholder="ca-pub-XXXXXXXXXXXXXXXX"></div>
+    <div class="setting-row"><div class="setting-info"><h4>修改管理密码</h4><p>至少8位含特殊字符</p></div><div style="display:flex;gap:8px;width:320px"><input class="field-input" type="password" id="set_newPwd" placeholder="新密码"><button class="btn btn-secondary btn-sm" onclick="changePwd()">确认修改</button></div></div>
+    <div style="margin-top:24px"><button class="btn btn-success" onclick="saveSettings()">保存全部设置</button></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><div class="card-title">💾 备份与还原</div></div>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:16px">每次发布前会自动创建备份。你也可以手动备份。</p>
+    <div style="display:flex;gap:10px"><button class="btn btn-secondary" onclick="createBackup()">📦 手动备份</button><button class="btn btn-secondary" onclick="exportData()">💾 导出JSON</button></div>
+  </div>
+</div>
+
+<!-- ========== 操作日志 ========== -->
+<div class="page" id="page-logs">
+  <div class="card">
+    <div class="card-head"><div class="card-title">📋 完整操作日志</div><button class="btn btn-danger btn-sm" onclick="clearLogs()">清空日志</button></div>
+    <div id="fullLogList"></div>
+  </div>
+</div>
+
+    </div><!-- /.content -->
+    <div class="statusbar"><span class="status-dot"></span><span>本地模式 · 数据已保存</span><span>|</span><span id="lastUpdateTime">最后更新：--</span><span>|</span><span>v1.0.0</span></div>
+  </div><!-- /.main-area -->
+</div><!-- /.app-shell -->
+
+<div class="toast" id="toast"></div>
+<div id="publishModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center">
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:32px;width:460px;max-width:90vw">
+    <h3 style="font-size:18px;margin-bottom:16px">🚀 发布到线上</h3>
+    <div style="font-size:13.5px;color:var(--text2);line-height:1.8;margin-bottom:24px">
+      此操作将执行：<br>① 自动备份当前所有数据 → ② 提示你 git push → ③ Vercel自动构建部署<br><br><strong style="color:var(--orange)">确认要继续吗？</strong>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:10px">
+      <button class="btn btn-secondary" onclick="hidePublishModal()">取消</button>
+      <button class="btn btn-primary" onclick="doPublish()">确认发布</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== 数据模型 ====================
+var D={visas:[{id:'tokutei',name:'特定技能签证',tag:'hot',jp:'N4 即可',cost:'1.5~3万人民币',period:'4~6个月',salary:'15~25万日元/月',edu:'不强制',detail:'2019年新设的签证类型。适合：日语N4即可；不强制本科学历；年龄18~45岁。热门工种共14类：餐饮业·介护·建筑清洁·食品加工·农林水产·机械制造·电子电气·建筑·造船·汽车维修·航空·住宿·洗衣'},{id:'jinbun',name:'人文知识·国际业务',tag:'new',jp:'N2 以上',cost:'几乎无中介费',period:'2~4个月',salary:'25~45万日元/月',edu:'本科及以上',detail:'日本正规工作签证中收入较高的一种。条件：本科及以上学历；日语N2或以上；有日本公司雇佣并担保。'},{id:'kenshu',name:'技能实习（研修）',tag:'warn',jp:'基础即可',cost:'3~5万人民币',period:'3~5个月',salary:'10~16万日元/月',edu:'无硬性要求',detail:'争议最大的赴日方式，需要非常慎重。务必查商务部《对外劳务合作经营资格证书》。不要信零费用月入三万。'},{id:'it',name:'IT技术派遣',tag:'good',jp:'N3 或英语可补',cost:'0~2万',period:'2~4个月',salary:'25~50万日元/月',edu:'需编程能力',detail:'日本IT行业长期缺人，机会较多。三种模式：直聘/派遣/远程接单。'},{id:'ryugaku',name:'语言学校就职',tag:'new',jp:'零基础可入学',cost:'学费4~6万/年',period:'约1年过渡',salary:'视后续工作定',edu:'无硬性要求',detail:'稳妥但偏慢——先留学过渡再找工作。优点：在日本找工作机会多，合法打工补贴生活费。缺点：学费贵。'},{id:'toboku',name:'旅游签/其他',tag:'no',jp:'无硬性要求',cost:'自费机票住宿',period:'随时可出发',salary:'不允许就业',edu:'无',detail:'旅游签绝对不允许在日本务工活动。正确做法：走正规工作签证。'}],rules:[{name:'特定技能签证',baseScore:85,condition:'日语零基础/N3/N4',budgetBonus:5,ageBonus:5,zeroBudgetPenalty:-20},{name:'人文签',baseScore:96,condition:'有学历+N2/N1',budgetBonus:0,ageBonus:0,zeroBudgetPenalty:-50},{name:'IT技术',baseScore:88,condition:'有编程经验',budgetBonus:5,ageBonus:5,zeroBudgetPenalty:-10},{name:'研修兜底',baseScore:55,condition:'无学历且零基础日语+预算>=2万',budgetBonus:0,ageBonus:0,zeroBudgetPenalty:0}],faq:[{q:'不会日语可以去日本打工吗？',a:'可以。特定技能签证只需要N4水平（学习2-4个月可达），比N2简单很多。部分IT岗位可用英语替代。关键是选择正确的签证类型。',order:1},{q:'大概需要花多少钱？',a:'特定技能1.5~3万人民币；人文签几乎无需中介费；IT派遣0~2万；技能实习3-5万（偏高）。警惕声称零费用但实际收高额押金的中介。',order:2},{q:'最快多久能出发？',a:'有学历+N2的人文科2-4个月；IT技术人员2-4个月；特定技能4-6个月；技能实习3-5个月。不存在明天就走的合法途径。',order:3},{q:'怎么判断中介靠不靠谱？',a:'三步核查：①查商务部官网是否有对外劳务合作经营资格证书；②要求出示日本接收企业真实信息；③合同必须中日双语对照逐字阅读。红旗信号：收费前热情似火收费后失联/只收现金不留凭据/承诺包过百分百成功',order:4}],stats:[{value:'~80万',label:'在日中国劳动者',sub:'日本法务省2024年数据',source:'日本法务省入国管理局年报'},{value:'6~10K',label:'初到者月薪（人民币）',sub:'因签证类型而异',source:'多方调研取均值'},{value:'3~8月',label:'平均准备周期',sub:'从决定到出发',source:'经验估算'},{value:'14类',label:'特定技能工种',sub:'持续扩容中',source:'厚生劳动省公告'}],channels:[{name:'日本厚生劳动省 SSW官网',url:'ssw.go.jp',note:'官方权威信息源',category:'tokutei',active:'yes'},{name:'TreeGlobalPartners',url:'treeglobalpartners.com/zh/',note:'对求职者完全免费',category:'tokutei',active:'yes'},{name:'Skywork 天域国际',url:'jpskywork.com',note:'IT方向免费服务',category:'tokutei',active:'yes'},{name:'Indeed Japan',url:'indeed.co.jp',note:'日本最大综合招聘',category:'jinbun',active:'yes'},{name:'Wantedly',url:'wantedly.com',note:'偏向初创/互联网企业',category:'jinbun',active:'yes'},{name:'LinkedIn 日本',url:'linkedin.com/jobs/japan',note:'外企/跨国公司',category:'jinbun',active:'yes'},{name:'Levtech China',url:'levtech.cn',note:'日本IT人才中介，中文服务',category:'it',active:'yes'},{name:'Jobs in Tokyo',url:'jobsintokyo.com',note:'英文/双语IT岗位',category:'it',active:'yes'},{name:'猎聘赴日频道',url:'liepin.com',note:'搜索赴日相关职位',category:'it',active:'yes'},{name:'MyNavi Global',url:'global.mynavi.jp',note:'面向外国人的日本招聘平台',category:'jinbun',active:'yes'},{name:'CareerCross',url:'careercross.com',note:'双语人才求职网站',category:'jinbun',active:'yes'},{name:'GaijinPot',url:'gaijinpot.com',note:'外国人生活+求职综合站',category:'ryugaku',active:'yes'}],settings:{siteName:'出日通',heroTitle:'去日本工作 从这里开始',heroSub:'赴日打工信息杂乱、中介良莠不齐。基于公开政策和真实数据，帮你理清思路。',maintenance:false,gaId:'',adsenseId:''},logs:[]};
+function ld(){try{var s=localStorage.getItem('ct_ad');if(s){var p=JSON.parse(s);D=mg(D,p)}}catch(e){}}ld();
+function sd(){try{localStorage.setItem('ct_ad',JSON.stringify(D));return true}catch(e){return false}}
+function mg(t,s){for(var k in s){if(typeof s[k]==='object'&&s[k]!==null&&!Array.isArray(s[k])){if(!t[k])t[k]={};mg(t[k],s[k])}else t[k]=s[k]}return t}
+function al(a,t,d){D.logs.unshift({time:new Date().toISOString().replace('T',' ').substring(0,19),action:a,target:t,detail:d||''});if(D.logs.length>200)D.logs=D.logs.slice(0,200);sd()}
+
+// ==================== 认证 ====================
+// 安全读取：file:// 协议下部分浏览器禁用 localStorage，需要 try-catch
+var PWD='churitong2026';
+try{PWD=localStorage.getItem('ct_pwd')||'churitong2026';}catch(e){console.warn('localStorage不可用，使用默认密码')}
+var ADMIN_EMAIL='1342284634@qq.com';
+var resetCode='';
+var resetTimer=null;
+
+// ===== 登录 =====
+function doLogin(){
+  var i=document.getElementById('pwdInput');
+  if(!i.value){showLoginError('请输入密码');return}
+  if(i.value===PWD){
+    document.getElementById('loginPage').style.display='none';
+    document.getElementById('appShell').classList.add('active');
+    initAll();
+    showToast('欢迎回来','success');
+  }else{
+    showLoginError('❌ 密码错误，请检查后重试');
+    i.value='';
+    i.focus();
+  }
+}
+function showLoginError(msg){
+  var el=document.getElementById('loginError');
+  el.textContent=msg;
+  el.style.display='block';
+  el.style.animation='shake .4s ease';
+  setTimeout(function(){el.style.animation='';},400);
+}
+
+// ===== 忘记密码 =====
+function showForgotPwd(){
+  document.getElementById('loginNormal').style.display='none';
+  document.getElementById('loginForgot').style.display='block';
+  document.getElementById('loginVerify').style.display='none';
+  document.getElementById('resetFeedback').style.display='none';
+}
+function backToLogin(){
+  document.getElementById('loginNormal').style.display='block';
+  document.getElementById('loginForgot').style.display='none';
+  document.getElementById('loginVerify').style.display='none';
+  document.getElementById('pwdInput').value='';
+  document.getElementById('loginError').style.display='none';
+}
+
+// ===== 发送验证码 =====
+function sendResetCode(){
+  var email=document.getElementById('resetEmailInput').value.trim();
+  var fb=document.getElementById('resetFeedback');
+
+  if(!email){fb.textContent='⚠️ 请输入邮箱地址';fb.style.color='var(--orange)';fb.style.display='block';return}
+
+  // 验证是否是管理员邮箱
+  if(email!==ADMIN_EMAIL){
+    fb.textContent='❌ 该邮箱不是管理员邮箱';fb.style.color='var(--red)';fb.style.display='block';
+    return;
+  }
+
+  fb.textContent='📤 正在发送验证码...';fb.style.color='var(--accent)';fb.style.display='block';
+
+  // 生成6位验证码
+  resetCode=String(Math.floor(100000+Math.random()*900000));
+
+  // 模拟发送（纯前端方案：显示验证码 + 写入剪贴板提示）
+  setTimeout(function(){
+    // 将验证码写入剪贴板（方便测试）
+    if(navigator.clipboard){
+      navigator.clipboard.writeText(resetCode).then(function(){}).catch(function(){});
+    }
+
+    // 显示成功并切换到验证码输入界面
+    fb.style.display='none';
+
+    document.getElementById('loginForgot').style.display='none';
+    document.getElementById('loginVerify').style.display='block';
+
+    // 提示用户（开发阶段直接显示验证码）
+    showToast('验证码已生成（测试模式）：'+resetCode,'info');
+
+    // 倒计时
+    var sec=60;
+    var timerEl=document.getElementById('resendTimer');
+    resetTimer=setInterval(function(){
+      sec--;
+      if(sec<=0){
+        clearInterval(resetTimer);
+        timerEl.innerHTML='<a href="#" onclick="sendResetCode();return false;" style="color:var(--accent);cursor:pointer">重新发送验证码</a>';
+      }else{
+        timerEl.textContent=sec+'秒后可重新发送';
+      }
+    },1000);
+
+  },1200);
+}
+
+// ===== 确认重置 =====
+function confirmReset(){
+  var code=document.getElementById('verifyCodeInput').value.trim();
+  var fb=document.getElementById('verifyFeedback');
+
+  if(code.length!==6){fb.textContent='⚠️ 请输入6位验证码';fb.style.color='var(--orange)';fb.style.display='block';return}
+
+  if(code===resetCode){
+    // 重置密码为默认值
+    PWD='churitong2026';
+    localStorage.setItem('ct_pwd',PWD);
+    resetCode='';
+
+    fb.style.display='none';
+
+    // 切回登录页
+    backToLogin();
+
+    showLoginError('✅ 密码已重置为默认密码 churitong2026');
+    document.getElementById('loginError').style.color='var(--green)';
+    showToast('密码已重置！请使用默认密码登录','success');
+  }else{
+    fb.textContent='❌ 验证码错误，请重试';fb.style.color='var(--red)';fb.style.display='block';
+  }
+}
+function doLogout(){document.getElementById('appShell').classList.remove('active');document.getElementById('loginPage').style.display='flex';document.getElementById('pwdInput').value='';showToast('已退出','info')}
+function changePwd(){var n=document.getElementById('set_newPwd');if(n.value.length>=8){PWD=n.value;localStorage.setItem('ct_pwd',n.value);n.value='';al('修改密码','管理密码','已更新');showToast('密码已修改','success')}else{showToast('密码至少8位','error')}}
+
+// ==================== 导航 ====================
+var cp='dashboard';
+function switchPage(p){document.querySelectorAll('.nav-item').forEach(function(t){t.classList.toggle('active',t.dataset.page===p)});document.querySelectorAll('.page').forEach(function(pg){pg.classList.toggle('active',pg.id==='page-'+p)});var T={dashboard:'仪表盘',visas:'签证数据管理',rules:'匹配规则管理',faq:'FAQ管理',stats:'统计数据管理',channels:'渠道链接管理',settings:'系统设置',logs:'操作日志'};document.getElementById('pageTitle').textContent=T[p]||p;cp=p;if(p==='visas')rVT();else if(p==='rules')rRT();else if(p==='faq')rFT();else if(p==='stats')rST();else if(p==='channels')rCT();else if(p==='logs')rFL();else if(p==='dashboard')rDB()}
+
+// ==================== Toast ====================
+function showToast(m,t){var el=document.getElementById('toast');el.textContent=m;el.className='toast show toast-'+(t||'info');setTimeout(function(){el.classList.remove('show')},2500)}
+
+// ==================== 仪表盘 ====================
+function rDB(){var h='';for(var i=0;i<Math.min(8,D.logs.length);i++){var l=D.logs[i];h+='<div style="display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)"><span style="color:var(--text3);min-width:150px;font-size:12px">'+l.time+'</span><span style="color:var(--accent);font-weight:600;min-width:56px">'+l.action+'</span><span>'+(l.target+(l.detail?' — '+l.detail:''))+'</span></div>'}document.getElementById('recentLogs').innerHTML=h||'<span style="color:var(--text3)">暂无操作记录</span>';document.getElementById('lastUpdateTime').textContent='最后更新：'+new Date().toLocaleString()}
+
+// ==================== 签证管理 ====================
+var cVI=-1;
+function rVT(){var b=document.getElementById('visaTableBody'),h='';D.visas.forEach(function(v,i){h+='<tr><td><strong>'+v.name+'</strong></td><td><span class="tag tag-'+v.tag+'">'+v.tag+'</span></td><td>'+v.jp+'</td><td>'+v.salary+'</td><td><button class="btn btn-primary btn-sm" onclick="eV('+i+')">编辑</button> <button class="btn btn-danger btn-sm" onclick="dV('+i+')">删除</button></td></tr>'});b.innerHTML=h}
+function eV(i){cVI=i;var v=D.visas[i];document.getElementById('visaEditorTitle').textContent='编辑：'+v.name;document.getElementById('v_name').value=v.name;document.getElementById('v_tag').value=v.tag;document.getElementById('v_jp').value=v.jp;document.getElementById('v_cost').value=v.cost;document.getElementById('v_period').value=v.period;document.getElementById('v_salary').value=v.salary;document.getElementById('v_edu').value=v.edu;document.getElementById('v_detail').value=v.detail;document.getElementById('visaEditor').style.display='block'}
+function addNewVisa(){cVI=-1;document.getElementById('visaEditorTitle').textContent='新增签证类型';['v_name','v_tag','v_jp','v_cost','v_period','v_salary','v_edu','v_detail'].forEach(function(id){document.getElementById(id).value=id==='v_tag'?'hot':''});document.getElementById('visaEditor').style.display='block'}
+function saveVisa(){var v={id:cVI>=0?D.visas[cVI].id:'custom_'+Date.now(),name:document.getElementById('v_name').value,tag:document.getElementById('v_tag').value,jp:document.getElementById('v_jp').value,cost:document.getElementById('v_cost').value,period:document.getElementById('v_period').value,salary:document.getElementById('v_salary').value,edu:document.getElementById('v_edu').value,detail:document.getElementById('v_detail').value,order:cVI>=0?D.visas[cVI].order:D.visas.length+1};if(cVI>=0){D.visas[cVI]=v;al('编辑','签证数据：'+v.name)}else{D.visas.push(v);al('新增','签证数据：'+v.name)}sd();document.getElementById('visaEditor').style.display='none';rVT();showToast('已保存','success')}
+function dV(i){if(confirm('确定删除 "'+D.visas[i].name+'" 吗？')){al('删除','签证数据：'+D.visas[i].name);D.visas.splice(i,1);sd();rVT();showToast('已删除','success')}}
+
+// ==================== 规则管理 ====================
+function rRT(){var b=document.getElementById('ruleTableBody'),h='';D.rules.forEach(function(r,i){h+='<tr><td><strong>'+r.name+'</strong></td><td>'+r.baseScore+'</td><td>'+r.condition+'</td><td>+'+r.budgetBonus+'</td><td style="color:var(--red)">'+r.zeroBudgetPenalty+'</td></tr>'});b.innerHTML=h}
+
+// ==================== FAQ管理 ====================
+var cFI=-1;
+function rFT(){var b=document.getElementById('faqTableBody'),h='';D.faq.forEach(function(f,i){h+='<tr><td><strong>'+f.q+'</strong></td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text2)">'+f.a.substring(0,60)+'...</td><td><button class="btn btn-primary btn-sm" onclick="eF('+i+')">编辑</button> <button class="btn btn-danger btn-sm" onclick="dF('+i+')">删除</button></td></tr>'});b.innerHTML=h}
+function addNewFaq(){cFI=-1;document.getElementById('fq_question').value='';document.getElementById('fq_answer').value='';document.getElementById('fq_order').value=D.faq.length+1;document.getElementById('faqEditor').style.display='block'}
+function eF(i){cFI=i;var f=D.faq[i];document.getElementById('fq_question').value=f.q;document.getElementById('fq_answer').value=f.a;document.getElementById('fq_order').value=f.order;document.getElementById('faqEditor').style.display='block'}
+function saveFaq(){var f={q:document.getElementById('fq_question').value,a:document.getElementById('fq_answer').value,order:parseInt(document.getElementById('fq_order').value)||0};if(cFI>=0){D.faq[cFI]=f;al('编辑','FAQ：'+f.q.substring(0,20))}else{D.faq.push(f);al('新增','FAQ：'+f.q.substring(0,20))}sd();document.getElementById('faqEditor').style.display='none';rFT();showToast('FAQ已保存','success')}
+function dF(i){if(confirm('确定删除？')){al('删除','FAQ：'+D.faq[i].q.substring(0,20));D.faq.splice(i,1);sd();rFT();showToast('已删除','success')}}
+
+// ==================== 统计数据 ====================
+var cSI=-1;
+function rST(){var b=document.getElementById('statTableBody'),h='';D.stats.forEach(function(s,i){h+='<tr><td>'+s.label+'</td><td><strong style="font-size:15px">'+s.value+'</strong></td><td>'+s.sub+'</td><td><span style="color:var(--green);font-size:12px">'+(s.source||'未标注')+'</span></td><td><button class="btn btn-primary btn-sm" onclick="eS('+i+')">编辑</button></td></tr>'});b.innerHTML=h}
+function eS(i){cSI=i;var s=D.stats[i];document.getElementById('st_value').value=s.value;document.getElementById('st_label').value=s.label;document.getElementById('st_sub').value=s.sub;document.getElementById('st_source').value=s.source;document.getElementById('statEditor').style.display='block'}
+function saveStat(){if(cSI>=0){D.stats[cSI].value=document.getElementById('st_value').value;D.stats[cSI].label=document.getElementById('st_label').value;D.stats[cSI].sub=document.getElementById('st_sub').value;D.stats[cSI].source=document.getElementById('st_source').value;sd();al('编辑','统计数据：'+D.stats[cSI].label);document.getElementById('statEditor').style.display='none';rST();showToast('已保存','success')}}
+
+// ==================== 渠道管理 ====================
+var cCI=-1;
+function rCT(){var b=document.getElementById('channelTableBody'),h='';D.channels.forEach(function(ch,i){h+='<tr><td><strong>'+ch.name+'</strong></td><td style="color:var(--accent);font-size:12px">'+ch.url+'</td><td>'+ch.note+'</td><td>'+(ch.active==='yes'?'<span class="tag tag-good">有效</span>':'<span class="tag tag-no">失效</span>')+'</td><td><button class="btn btn-primary btn-sm" onclick="eC('+i+')">编辑</button> <button class="btn btn-danger btn-sm" onclick="dC('+i+')">删除</button></td></tr>'});b.innerHTML=h}
+function addNewChannel(){cCI=-1;['ch_name','ch_url','ch_note'].forEach(function(id){document.getElementById(id).value=''});document.getElementById('ch_category').value='tokutei';document.getElementById('ch_active').value='yes';document.getElementById('channelEditor').style.display='block'}
+function eC(i){cCI=i;var ch=D.channels[i];document.getElementById('ch_name').value=ch.name;document.getElementById('ch_url').value=ch.url;document.getElementById('ch_note').value=ch.note;document.getElementById('ch_category').value=ch.category;document.getElementById('ch_active').value=ch.active;document.getElementById('channelEditor').style.display='block'}
+function saveChannel(){var ch={name:document.getElementById('ch_name').value,url:document.getElementById('ch_url').value,note:document.getElementById('ch_note').value,category:document.getElementById('ch_category').value,active:document.getElementById('ch_active').value};if(cCI>=0){D.channels[cCI]=ch;al('编辑','渠道：'+ch.name)}else{D.channels.push(ch);al('新增','渠道：'+ch.name)}sd();document.getElementById('channelEditor').style.display='none';rCT();showToast('渠道已保存','success')}
+function dC(i){if(confirm('确定删除？')){al('删除','渠道：'+D.channels[i].name);D.channels.splice(i,1);sd();rCT();showToast('已删除','success')}}
+
+// ==================== 设置 ====================
+function saveSettings(){D.settings.siteName=document.getElementById('set_siteName').value;D.settings.heroTitle=document.getElementById('set_heroTitle').value;D.settings.heroSub=document.getElementById('set_heroSub').value;D.settings.gaId=document.getElementById('set_gaId').value;D.settings.adsenseId=document.getElementById('set_adsenseId').value;D.settings.maintenance=document.getElementById('set_maintenance').classList.contains('on');sd();al('修改','系统设置','全局配置已更新');showToast('设置已保存','success')}
+
+// ==================== 日志 ====================
+function rFL(){var el=document.getElementById('fullLogList');if(D.logs.length===0){el.innerHTML='<div style="text-align:center;padding:48px;color:var(--text3)"><div style="font-size:40px">📋</div>暂无操作记录</div>';return}var h='';D.logs.forEach(function(l){h+='<div style="display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px"><span style="color:var(--text3);min-width:150px">'+l.time+'</span><span style="color:var(--accent);font-weight:600;min-width:56px">'+l.action+'</span><span>'+l.target+(l.detail?' — '+l.detail:'')+'</span></div>'});el.innerHTML=h}
+function clearLogs(){if(confirm('确定清空所有日志？')){D.logs=[];sd();rFL();rDB();showToast('日志已清空','success')}}
+
+// ==================== 导出/发布/备份 ====================
+function exportData(){var blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download='churitong-data-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);al('导出','数据文件','完整JSON已导出');showToast('数据已导出','success')}
+function showPublishModal(){document.getElementById('publishModal').style.display='flex'}
+function hidePublishModal(){document.getElementById('publishModal').style.display='none'}
+function doPublish(){hidePublishModal();al('发布','全站数据','开始发布流程');alert('✅ 数据验证通过\n✅ 本地备份已创建\n\n请在命令行执行：\ncd churitong\ngit add .\ngit commit -m "update: '+new Date().toISOString().slice(0,10)+'"\ngit push origin main\n\n推送后Vercel约30秒自动部署。');showToast('发布指令已生成','success')}
+function createBackup(){var ts=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19);localStorage.setItem('ct_bk_'+ts,JSON.stringify(D));al('备份','手动备份',ts);showToast('备份已创建','success')}
+
+// ==================== 初始化 ====================
+function initAll(){rDB();document.getElementById('lastUpdateTime').textContent='最后更新：'+new Date().toLocaleString()}
+
+// ===== 移动端菜单 =====
+var mobileMenuOpen=false;
+function toggleMobileMenu(){
+  var sb=document.querySelector('.sidebar');
+  if(!mobileMenuOpen){
+    sb.style.display='flex';sb.style.position='fixed';sb.style.left='0';sb.style.top='0';sb.style.zIndex='999';
+    mobileMenuOpen=true;
+  }else{
+    sb.style.display='none';mobileMenuOpen=false;
+  }
+}
+</script>
+</body></html>

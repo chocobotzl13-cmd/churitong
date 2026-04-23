@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>出日通 — 去日本工作 从这里开始</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --r:#E73238;--rd:#C41E24;
+    --bk:#0d0d10;--bk2:#151518;--bk3:#1e1e23;
+    --w:#e0dde4;--g:#8a8a96;
+    --font:'Noto Sans SC',-apple-system,"Microsoft YaHei",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);background:var(--bk);color:var(--w);line-height:1.65;overflow-x:hidden}
+
+  /* ===== 背景立绘融合 ===== */
+  body::before,body::after{
+    content:'';position:fixed;top:0;height:100%;width:200px;z-index:0;
+    pointer-events:none;background-size:auto 100%;background-repeat:no-repeat;background-position:center;
+    opacity:.12;filter:grayscale(30%) contrast(120%) brightness(80%);
+  }
+  /* 左侧：东京塔 */
+  body::before{left:0;background-image:url('Persona_5_Royal__P5R__game_art_2026-04-22T19-32-50.png')}
+  /* 右侧：晴空塔 */
+  body::after{right:0;background-image:url('Persona_5_Royal_style_black_an_2026-04-22T19-33-38.png')}
+  @media(max-width:1100px){body::before,body::after{display:none}}
+
+  /* 主内容层盖在背景上面 */
+  .wrap{position:relative;z-index:1}
+
+  /* ===== 导航 ===== */
+  .nav{position:sticky;top:0;z-index:100;background:rgba(13,13,16,.93);backdrop-filter:blur(12px);border-bottom:1px solid rgba(231,50,56,.15)}
+  .nav-inner{max-width:960px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+  .nav-brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900;text-decoration:none;color:var(--w);cursor:pointer}
+  .brand-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--r),var(--rd));display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:900;border-radius:3px}
+  .nav-brand span{color:var(--r)}
+  .nav-links{display:flex;gap:2px}
+  .nl{padding:9px 15px;font-size:13px;color:var(--g);cursor:pointer;background:none;border:none;font-family:var(--font);font-weight:600;transition:color .2s}
+  .nl:hover,.nl.on{color:var(--r)}
+
+
+  /* ===== Hero ===== */
+  .hero{text-align:center;padding:80px 24px 54px;min-height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .hero-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--r);letter-spacing:3px;margin-bottom:20px;border:1px solid rgba(231,50,56,.2);padding:4px 14px;border-radius:2px}
+  .hero h1{font-size:clamp(30px,4.5vw,48px);font-weight:900;line-height:1.1;margin-bottom:16px}
+  .hero h1 span{color:var(--r)}
+  .hero p{font-size:15px;color:var(--g);max-width:480px;margin:0 auto 34px;line-height:1.75}
+  .hb{padding:13px 28px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;font-family:var(--font);border-radius:5px;transition:all .2s;display:inline-block}
+  .hb-m{background:var(--r);color:#fff}.hb-m:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(231,50,56,.3)}
+  .hb-s{background:transparent;color:var(--w);border:1px solid #333}.hb-s:hover{border-color:var(--r);color:var(--r)}
+
+  /* ===== 统计条 ===== */
+  .stats{max-width:760px;margin:-18px auto 0;padding:20px 26px;background:rgba(21,21,24,.85);border:1px solid #28282f;border-radius:6px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;position:relative;z-index:2}
+  .si-tc{text-align:center}
+  .sv{font-size:24px;font-weight:900;color:var(--r)}.sl{font-size:12px;color:var(--w);margin-top:2px;font-weight:600}.ss{font-size:11px;color:var(--g);margin-top:1px}
+
+  /* ===== 段落 ===== */
+  .sec{max-width:960px;margin:0 auto;padding:52px 24px}
+  .st{font-size:22px;font-weight:900;margin-bottom:6px}.sd{font-size:13.5px;color:var(--g);margin-bottom:26px}
+
+  /* ===== 签证卡片 ===== */
+  .v-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .vc{background:var(--bk2);border:1px solid #28282f;border-radius:7px;padding:22px;transition:transform .2s,border-color .2s}
+  .vc:hover{border-color:rgba(231,50,56,.5);transform:translateY(-3px)}
+  .vt{display:inline-block;padding:3px 9px;font-size:10px;font-weight:900;border-radius:3px;margin-bottom:10px}
+  .th{background:rgba(231,50,56,.12);color:var(--r)}
+  .tn{background:rgba(88,166,255,.12);color:#58a6ff}
+  .tw{background:rgba(240,192,0,.08);color:#d4a000}
+  .tg{background:rgba(63,185,80,.08);color:#3fb950}
+  .tgray{background:rgba(144,144,158,.06);color:var(--g)}
+  .vn{font-size:17px;font-weight:900;margin-bottom:10px}
+  .vm-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+  .vm{font-size:11.5px;color:var(--g);background:var(--bk3);padding:4px 9px;border-radius:4px}
+  .vm b{color:var(--w)}
+  .vd{font-size:13px;color:var(--g);line-height:1.72;border-top:1px solid #28282f;padding-top:10px}
+
+  /* ===== AI问答 ===== */
+  .ai-box{max-width:640px;margin:0 auto;background:var(--bk2);border:1px solid #28282f;border-radius:10px;overflow:hidden}
+  .ai-hd{padding:16px 22px;background:rgba(231,50,56,.06);border-bottom:1px solid #28282f;font-size:15px;font-weight:900;display:flex;align-items:center;gap:8px}
+  .ai-dot{width:8px;height:8px;background:var(--r);border-radius:50%;animation:pulse 1.5s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .ai-msg{padding:18px 22px;max-height:320px;overflow-y:auto}
+  .ai-bubble{margin-bottom:12px;font-size:13.5px;line-height:1.72}
+  .ai-q{color:var(--w);font-weight:700;margin-bottom:3px}
+  .ai-a{color:var(--g);padding-left:12px;border-left:2px solid var(--r)}
+  .ai-in{padding:14px 22px;display:flex;gap:8px;border-top:1px solid #28282f}
+  .ai-input{flex:1;padding:10px 14px;background:var(--bk3);border:1px solid #333;border-radius:6px;color:var(--w);font-size:13.5px;font-family:var(--font);outline:none;transition:border-color .2s}
+  .ai-input:focus{border-color:var(--r)}
+  .ai-send{padding:10px 18px;background:var(--r);color:#fff;border:none;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);transition:all .2s}
+  .ai-send:hover{opacity:.88}
+  .ai-welcome{color:var(--g);font-size:13px;padding:4px 0}
+
+  /* ===== 测评器 ===== */
+  .qb{max-width:580px;margin:0 auto;background:var(--bk2);border:1px solid #28282f;border-radius:10px;padding:32px 28px}
+  .qs{display:none}.qs.on{display:block;animation:fIn .3s ease}
+  @keyframes fIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+  .qq{font-size:16px;font-weight:900;margin-bottom:18px}
+  .qo{display:flex;flex-direction:column;gap:7px}
+  .qop{padding:13px 16px;border:1px solid #333;border-radius:6px;font-size:14px;color:var(--g);cursor:pointer;background:transparent;text-align:left;font-family:var(--font);font-weight:600;transition:all .12s}
+  .qop:hover{border-color:var(--r);color:var(--w);background:rgba(231,50,56,.03)}
+  .qop.sel{border-color:var(--r);color:var(--w);background:rgba(231,50,56,.07);font-weight:700}
+  .qp{height:3px;background:#222;border-radius:2px;margin-bottom:20px}
+  .qpf{height:100%;background:var(--r);border-radius:2px;transition:width .3s ease}
+  .qn{display:flex;justify-content:space-between;margin-top:20px}
+  .btn{padding:9px 20px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;font-family:var(--font);border:none}
+  .bp{background:var(--r);color:#fff}.bp:hover{box-shadow:0 3px 12px rgba(231,50,56,.25)}
+  .bs{background:var(--bk3);color:var(--g);border:1px solid #444}.bs:hover{border-color:var(--g);color:var(--w)}
+
+  /* 结果 */
+  .rb{display:none}.rb.on{display:block;animation:fIn .4s ease}
+  .rh{text-align:center;padding:32px 0 24px;border-bottom:1px solid #28282f;margin-bottom:20px}
+  .rscore{font-size:58px;font-weight:900;color:var(--r)}
+  .rv{font-size:18px;font-weight:900;margin-top:8px}
+  .rv.vb{color:#3fb950}.rv.vg{color:#d4a000}.rv.vf{color:#e09000}.rv.vp{color:var(--r)}
+  .rr{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+  .rc{background:var(--bk3);border:1px solid #28282f;border-radius:6px;padding:18px}
+  .rn{font-size:14px;font-weight:900;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+  .rn-sc{font-size:20px;font-weight:900;color:var(--r);margin-left:auto}
+  .rd{font-size:13px;color:var(--g);line-height:1.68}
+  .rt{margin-top:9px;padding:9px 12px;font-size:12px;border-radius:4px;font-weight:600}
+  .rt-g{background:rgba(63,185,80,.05);color:#3fb950;border:1px solid rgba(63,185,80,.12)}
+  .rt-y{background:rgba(212,160,0,.05);color:#d4a000;border:1px solid rgba(212,160,0,.12)}
+  .rt-r{background:rgba(231,50,56,.05);color:var(--r);border:1px solid rgba(231,50,56,.12)}
+
+  /* FAQ */
+  .flist{max-width:660px}
+  .fi{border:1px solid #28282f;border-radius:6px;margin-bottom:7px;overflow:hidden;background:var(--bk2);transition:border-color .15s}
+  .fi:hover{border-color:rgba(231,50,56,.4)}
+  .fq{padding:15px 18px;font-size:14px;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .fq:hover{color:var(--r)}
+  .fi-x{font-size:19px;color:var(--r);transition:transform .2s;flex-shrink:0;font-weight:300}
+  .fa{max-height:0;overflow:hidden;transition:max-height .3s ease}
+  .fa-i{padding:0 18px 15px;font-size:13px;color:var(--g);line-height:1.78}
+  .fi.ok .fa{max-height:400px}.fi.ok .fi-x{transform:rotate(45deg)}
+
+  /* 渠道链接 */
+  .cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:9px}
+  .cc{display:flex;align-items:center;gap:11px;padding:13px 16px;background:var(--bk2);border:1px solid #28282f;border-radius:6px;text-decoration:none;color:var(--w);transition:all .15s}
+  .cc:hover{border-color:var(--r);transform:translateX(3px);background:rgba(231,50,56,.02)}
+  .cc-c{font-size:10px;font-weight:900;padding:2px 7px;border-radius:3px;flex-shrink:0}
+  .ctok{background:rgba(231,50,56,.1);color:var(--r)}
+  .cjin{background:rgba(88,166,255,.1);color:#58a6ff}
+  .cit{background:rgba(63,185,80,.08);color:#3fb950}
+  .cken{background:rgba(240,192,0,.08);color:#c99400}
+  .cryu{background:rgba(144,144,158,.06);color:var(--g)}
+  .cc-i{flex:1;min-width:0}
+  .cc-nm{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cc-nt{font-size:11px;color:var(--g);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+  .cc-ar{color:var(--r);font-size:15px;flex-shrink:0}
+
+  /* 页脚 */
+  .ft{border-top:1px solid #28282f;padding:32px 24px;text-align:center;color:var(--g);font-size:13px}
+  .ft-logo{font-size:19px;font-weight:900;margin-bottom:6px}.ft-logo span{color:var(--r)}
+  .ft-email{margin-top:8px}.ft-email a{color:var(--r);text-decoration:none;font-weight:700}
+  .ft-disc{max-width:520px;margin:14px auto 0;font-size:11.5px;color:var(--g);line-height:1.74;border-top:1px solid #28282f;padding-top:14px}
+
+  /* BGM条 */
+  .bgm-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(13,13,16,.95);border-top:1px solid #28282f;padding:8px 20px;display:flex;align-items:center;gap:11px;z-index:98;font-size:11.5px}
+  .bgm-label{color:var(--g);font-weight:700;font-size:10px;letter-spacing:1px}
+  .bgm-play{
+    width:30px;height:30px;border-radius:50%;
+    background:var(--bk3);color:var(--g);border:1px solid #444;
+    cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;
+    transition:all .2s;flex-shrink:0;font-family:inherit
+  }
+  .bgm-play:hover{border-color:var(--r);color:var(--r)}
+  .bgm-play.on{background:var(--r);border-color:var(--r);color:#fff}
+  .bgm-vol{width:100px;-webkit-appearance:none;appearance:none;height:3px;background:#333;outline:none;cursor:pointer}
+  .bgm-vol::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;border-radius:50%;background:var(--r);cursor:pointer}
+  .bgm-name{color:var(--w);font-size:11px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bgm-tip{color:var(--g);font-size:10px;margin-left:auto}
+
+  /* 入场动画 */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+  .fu{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+  .fu.vis{opacity:1;transform:translateY(0)}
+
+  @media(max-width:768px){
+    .nav-links{display:none}
+    .hero{padding:52px 16px 36px;min-height:auto}
+    .stats{grid-template-columns:repeat(2,1fr);margin:-14px 10px 0;padding:16px}
+    .sec{padding:36px 16px}
+    .v-grid{grid-template:1fr}
+    .qb{padding:22px 16px}
+    .cg{grid-template:1fr}
+    .rscore{font-size:46px}
+    .rr{grid-template:1fr}
+    .bgm-bar{padding:6px 12px;gap:7px}
+    .bgm-vol{width:70px}
+  }
+</style>
+</head>
+<body>
+
+<!-- BGM（点击播放） -->
+<audio id="bgmAudio" loop preload="none">
+  <source src="https://music.163.com/song/media/outer/url?id=454224997.mp3" type="audio/mpeg">
+</audio>
+
+<div class="wrap">
+
+<!-- 导航 -->
+<nav class="nav"><div class="nav-inner">
+  <a class="nav-brand" id="adminTrigger"><div class="brand-icon">出</div>出<span>日</span>通</a>
+  <div class="nav-links">
+    <button class="nl on" onclick="go('visas')">签证类型</button>
+    <button class="nl" onclick="go('quiz')">路线测评</button>
+    <button class="nl" onclick="go('faq')">常见问题</button>
+    <button class="nl" onclick="go('channels')">推荐渠道</button>
+  </div>
+</div></nav>
+
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="hero-tag">2026 / 基于公开政策整理</div>
+  <h1>去<span>日本</span>工作<br>从这里开始</h1>
+  <p>赴日打工信息杂乱、中介良莠不齐。<br>基于公开政策和真实数据，帮你理清思路。</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <a class="hb hb-m" onclick="go('quiz')">测测适合哪条路</a>
+    <a class="hb hb-s" onclick="go('visas')">签证类型</a>
+  </div>
+</section>
+
+<!-- 统计 -->
+<div class="stats fu" id="sb"></div>
+
+<!-- 签证 -->
+<section class="sec" id="visas">
+  <h2 class="st">签证类型一览</h2>
+  <p class="sd">不同签证对应不同的条件、收入和风险。</p>
+  <div class="v-grid" id="vg"></div>
+</section>
+
+<!-- AI问答 -->
+<section class="sec" id="qa">
+  <h2 class="st">智能问答</h2>
+  <p class="sd">关于赴日工作的任何问题，输入即可获得基于数据的回答。</p>
+  <div class="ai-box">
+    <div class="ai-hd"><span class="ai-dot"></span> 出日通 AI 助手</div>
+    <div class="ai-msg" id="aiMsg">
+      <div class="ai-welcome">你好！我是出日通AI助手。你可以问我关于日本工作签证、中介选择、费用估算等任何问题。我会基于公开政策和数据给你参考建议。</div>
+    </div>
+    <div class="ai-in">
+      <input type="text" class="ai-input" id="aiInput" placeholder="输入你的问题..." onkeydown="if(event.key==='Enter')aiSend()">
+      <button class="ai-send" onclick="aiSend()">发送</button>
+    </div>
+  </div>
+</section>
+
+<!-- 测评 -->
+<section class="sec" id="quiz">
+  <h2 class="st">路线测评</h2>
+  <p class="sd">回答几个问题，匹配最适合的赴日路线。</p>
+  <div class="qb">
+    <div class="qp"><div class="qpf" id="qpf"></div></div>
+    <div class="qs on" data-i="0"><div class="qq">1 / 你的日语水平？</div><div class="qo">
+      <button class="qop" onclick="pick(this,0,'z')">零基础 / 五十音</button>
+      <button class="qop" onclick="pick(this,0,'n4')">N4 左右</button>
+      <button class="qop" onclick="pick(this,0,'n3')">N3 基本交流</button>
+      <button class="qop" onclick="pick(this,0,'n2')">N2 或以上</button>
+    </div></div>
+    <div class="qs" data-i="1"><div class="qq">2 / 最高学历？</div><div class="qo">
+      <button class="qop" onclick="pick(this,1,'n')">高中及以下</button>
+      <button class="qop" onclick="pick(this,1,'c')">大专/职高/技校</button>
+      <button class="qop" onclick="pick(this,1,'b')">本科及以上</button>
+    </div></div>
+    <div class="qs" data-i="2"><div class="qq">3 / 启动资金？</div><div class="qo">
+      <button class="qop" onclick="pick(this,2,'z0')">几乎为零</button>
+      <button class="qop" onclick="pick(this,2,'l')">1~3万</button>
+      <button class="qop" onclick="pick(this,2,'m')">3~5万</button>
+      <button class="qop" onclick="pick(this,2,'h')">5万以上</button>
+    </div></div>
+    <div class="qs" data-i="3"><div class="qq">4 / 年龄段？</div><div class="qo">
+      <button class="qop" onclick="pick(this,3,'y')">18~25岁</button>
+      <button class="qop" onclick="pick(this,3,'md')">26~35岁</button>
+      <button class="qop" onclick="pick(this,3,'o')">36岁以上</button>
+    </div></div>
+    <div class="qs" data-i="4"><div class="qq">5 / 有IT/编程技能吗？</div><div class="qo">
+      <button class="qop" onclick="pick(this,4,'no')">没有</button>
+      <button class="qop" onclick="pick(this,4,'ba')">懂一点 / 自学过</button>
+      <button class="qop" onclick="pick(this,4,'ye')">有相关经验</button>
+    </div></div>
+    <div class="qn">
+      <button class="btn bs" id="qPrev" onclick="qPrev()" style="visibility:hidden">上一步</button>
+      <button class="btn bp" id="qNext" onclick="qNext()">下一步</button>
+    </div>
+  </div>
+
+  <!-- 结果 -->
+  <div class="rb" id="rb">
+    <div class="rh"><div class="rscore" id="rs">—</div><div class="rv" id="rv">分析中...</div></div>
+    <div class="rr" id="rr"></div>
+    <div style="text-align:center;margin-top:24px">
+      <button class="btn bp" onclick="resetQ()" style="padding:11px 30px;font-size:14px">重新测评</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <h2 class="st">常见问题</h2>
+  <p class="sd">关于去日本工作的高频问答。</p>
+  <div class="flist" id="fl"></div>
+</section>
+
+<!-- 渠道 -->
+<section class="sec" id="channels">
+  <h2 class="st">推荐渠道</h2>
+  <p class="sd">经过筛选的可靠求职渠道和官方信息源。点击跳转到对应网站。</p>
+  <div class="cg" id="cg"></div>
+</section>
+
+<!-- 页脚 -->
+<footer class="ft">
+  <div class="ft-logo">出<span>日</span>通</div>
+  <div>&copy; 2026 出日通 / 信息仅供参考，不构成法律或职业建议</div>
+  <div class="ft-email">联系邮箱：<a href="mailto:1342284634@qq.com">1342284634@qq.com</a></div>
+  <div style="margin-top:6px"><a href="#top" style="color:var(--g);text-decoration:none">回到顶部</a></div>
+  <div class="ft-disc">
+    免责声明：本站信息来源于日本法务省、厚生劳动省等公开资料，仅供参考。
+    具体政策以官方最新发布为准。<br><br>
+    <strong>数据来源：</strong><span id="ds"></span>
+  </div>
+</footer>
+
+</div><!-- /.wrap -->
+
+<!-- BGM控制条 -->
+<div class="bgm-bar">
+  <span class="bgm-label">BGM</span>
+  <button class="bgm-play" id="bgmBtn" onclick="togBgm()">▶</button>
+  <input type="range" class="bgm-vol" id="bgmVol" min="0" max="100" value="25" oninput="setVol(this.value)">
+  <span class="bgm-name" id="bgmNm">星と僕らと</span>
+  <span class="bgm-tip">点击播放</span>
+</div>
+
+
+<script>
+// ========== 数据 ==========
+var D=null;
+function ld(){
+  try{var r=localStorage.getItem('ct_ad');if(r){D=JSON.parse(r);return}}catch(e){}
+  D={
+    visas:[
+      {id:'tokutei',name:'特定技能签证',tag:'hot',jp:'N4 即可',cost:'1.5~3万',period:'4~6月',salary:'15~25万/月',edu:'不强制',detail:'2019年新设的签证类型。日语N4即可；不强制本科；年龄18~45。热门工种14类：餐饮·介护·建筑清洁·食品加工·农林水产·机械制造·电子电气·建筑·造船·汽车维修·航空·住宿·洗衣'},
+      {id:'jinbum',name:'人文知识·国际业务',tag:'new',jp:'N2 以上',cost:'几乎无',period:'2~4月',salary:'25~45万/月',edu:'本科及以上',detail:'正规工作签证中收入较高的一种。本科+；日语N2+；有日本公司雇佣担保。'},
+      {id:'kenshu',name:'技能实习（研修）',tag:'warn',jp:'基础即可',cost:'3~5万',period:'3~5月',salary:'10~16万/月',edu:'无硬性要求',detail:'争议最大的方式。务必查商务部《对外劳务合作经营资格证书》。不要信零费用月入三万。'},
+      {id:'it',name:'IT技术派遣',tag:'good',jp:'N3或英语可补',cost:'0~2万',period:'2~4月',salary:'25~50万/月',edu:'需编程能力',detail:'日本IT行业长期缺人。三种模式：直聘/派遣/远程接单。'},
+      {id:'ryugaku',name:'语言学校就职',tag:'new',jp:'零基础可入学',cost:'学费4~6万/年',period:'约1年过渡',salary:'视后续工作定',edu:'无硬性要求',detail:'稳妥但偏慢——先留学过渡再找工作。优点：在日本找机会多；缺点：学费贵。'},
+      {id:'other',name:'旅游签/其他',tag:'no',jp:'无硬性要求',cost:'自费',period:'随时',salary:'不允许就业',edu:'无',detail:'旅游签绝对不允许在日本务工活动。走正规工作签证。'}
+    ],
+    rules:[
+      {name:'特定技能签证',baseScore:85,cond:'日语零基础/N3/N4',bB:5,aB:5,zBP:-20},
+      {name:'人文签',baseScore:96,cond:'学历+N2/N1',bB:0,aB:0,zBP:-50},
+      {name:'IT技术',baseScore:88,cond:'有编程经验',bB:5,aB:5,zBP:-10},
+      {name:'研修兜底',baseScore:55,cond:'无学历+零基础+预算>=2万',bB:0,aB:0,zBP:0},
+      {name:'语言学校',baseScore:72,cond:'预算>=4万+愿意过渡',bB:5,aB:0,zBP:-40}
+    ],
+    faq:[
+      {q:'不会日语可以去日本打工吗？',a:'可以。特定技能签证只需N4（学2-4个月可达），比N2简单很多。部分IT岗位可用英语替代。关键是选对签证类型。',order:1},
+      {q:'大概需要花多少钱？',a:'特定技能1.5~3万；人文签几乎无需中介费；IT派遣0~2万；研修3-5万（偏高）。警惕声称零费用但实际收高额押金的中介。',order:2},
+      {q:'最快多久能出发？',a:'有学历+N2的人文科2-4个月；IT技术人员2-4个月；特定技能4-6个月；研修3-5个月。不存在明天就走的合法途径。',order:3},
+      {q:'怎么判断中介靠不靠谱？',a:'三步核查：1.查商务部官网是否有《对外劳务合作经营资格证书》；2.要求出示日本接收企业真实信息；3.合同必须中日双语对照逐字阅读。红旗信号：收费前热情似火收费后失联/只收现金不留凭据/承诺包过百分百成功。',order:4},
+      {q:'在日本一个月能存多少钱？',a:'因人而异。特定技能月薪15-25万日元，扣除房租水电伙食后每月可存6-12万日元（约人民币3000-6000元）。第一年开销较大，之后会好转。',order:5}
+    ],
+    stats:[
+      {value:'约80万',label:'在日中国劳动者',sub:'日本法务省2024',src:'日本法务省入国管理局年报'},
+      {value:'6~10K',label:'初到者月薪（元）',sub:'因签证而异',src:'多方调研取均值'},
+      {value:'3~8月',label:'平均准备周期',sub:'从决定到出发',src:'经验估算'},
+      {value:'14类',label:'特定技能工种',sub:'持续扩容中',src:'厚生劳动省公告'}
+    ],
+    // 渠道链接 — 全部带完整 URL
+    channels:[
+      {name:'日本厚生劳动省 SSW官网',url:'https://ssw.go.jp/',note:'官方权威信息源',cat:'tokutei',active:'yes'},
+      {name:'TreeGlobalPartners',url:'https://treeglobalpartners.com/zh/',note:'对求职者完全免费',cat:'tokutei',active:'yes'},
+      {name:'Skywork 天域国际',url:'https://jpskywork.com/',note:'IT方向免费服务',cat:'tokutei',active:'yes'},
+      {name:'Indeed Japan',url:'https://indeed.co.jp/',note:'日本最大综合招聘平台',cat:'jinbum',active:'yes'},
+      {name:'Wantedly',url:'https://wantedly.com/',note:'偏向初创/互联网企业',cat:'jinbum',active:'yes'},
+      {name:'LinkedIn 日本',url:'https://www.linkedin.com/jobs/japan-jobs/',note:'外企/跨国公司岗位',cat:'jinbum',active:'yes'},
+      {name:'Levtech China',url:'https://levtech.cn/',note:'日本IT人才中介/中文服务',cat:'it',active:'yes'},
+      {name:'猎聘赴日频道',url:'https://www.liepin.com/',note:'搜索赴日相关职位',cat:'it',active:'yes'},
+      {name:'MyNavi Global',url:'https://global.mynavi.jp/',note:'面向外国人的日本招聘平台',cat:'jinbum',active:'yes'},
+      {name:'CareerCross',url:'https://careercross.com/',note:'双语人才求职网站',cat:'jinbum',active:'yes'},
+      {name:'GaijinPot',url:'https://gaijinpot.com/',note:'外国人生活+求职综合站',cat:'ryugaku',active:'yes'}
+    ]
+  };
+}
+
+// ========== 渲染函数 ==========
+function rStats(){
+  var el=document.getElementById('sb'),h='';
+  D.stats.forEach(function(s){
+    h+='<div class="si-tc"><div class="sv">'+s.value+'</div><div class="sl">'+s.label+'</div><div class="ss">'+s.sub+'</div></div>';
+  });
+  el.innerHTML=h;
+  document.getElementById('ds').textContent=D.stats.map(function(s){return s.src}).join(' / ');
+}
+function rVisas(){
+  var el=document.getElementById('vg'),h='';
+  D.visas.forEach(function(v){
+    h+='<div class="vc"><span class="vt t-'+v.tag+'">'+v.tag+'</span>'+
+      '<div class="vn">'+v.name+'</div><div class="vm-row">';
+      ['jp','salary','period','cost','edu'].forEach(function(k){
+        var lbl={jp:'日语',salary:'月薪',period:'周期',cost:'费用',edu:'学历'};
+        h+='<span class="vm">'+lbl[k]+'<b>'+v[k]+'</b></span>';
+      });
+      h+='</div><div class="vd">'+v.detail+'</div></div>';
+  });
+  el.innerHTML=h;
+}
+function rFaq(){
+  var el=document.getElementById('fl');
+  var arr=D.faq.slice().sort(function(a,b){return(a.order||0)-(b.order||0)});
+  var h='';arr.forEach(function(f,i){
+    h+='<div class="fi" id="f'+i+'"><div class="fq" onclick="tf('+i+')"><span>'+f.q+'</span><span class="fi-x">+</span></div><div class="fa"><div class="fa-i">'+f.a+'</div></div></div>';
+  });el.innerHTML=h;
+}
+function tf(i){document.getElementById('f'+i).classList.toggle('ok')}
+
+// 渠道渲染（带完整可点击链接）
+function rCh(){
+  var el=document.getElementById('cg'),h='';
+  var cmap={tokutei:'ctok', jinbum:'cjin', it:'cit', kenshu:'cken', ryugaku:'cryu'};
+  var nmap={tokutei:'特定技能', jinbum:'人文签', it:'IT', kenshu:'研修', ryugaku:'留学'};
+  D.channels.filter(function(c){return c.active==='yes'}).forEach(function(c){
+    var cls=cmap[c.cat]||'cryu';
+    var nm=nmap[c.cat]||c.cat;
+    h+='<a class="cc" href="'+c.url+'" target="_blank" rel="noopener noreferrer">'+
+      '<span class="cc-c '+cls+'">'+nm+'</span>'+
+      '<div class="cc-i"><div class="cc-nm">'+c.name+'</div><div class="cc-nt">'+c.note+'</div></div>'+
+      '<span class="cc-ar">&rarr;</span></a>';
+  });
+  el.innerHTML=h;
+}
+
+// ========== AI问答 ==========
+var aiKB=[
+  {k:['不会日语','没有日语','日语不好','零基础'],a:'可以。特定技能签证只需N4水平（学习2-4个月可达）。部分IT岗位可用英语替代日语。关键是选对签证类型——特定技能签证和语言学校路径都不需要强日语基础。'},
+  {k:['花多少钱','费用','多少钱','预算','成本','资金','钱','便宜','最便宜','最低'],a:'不同路径费用差异很大：\n\n• 特定技能签证：1.5~3万人民币\n• 人文签（直聘）：几乎无需中介费\n• IT派遣：0~2万人民币\n• 技能实习（研修）：3~5万（偏高）\n• 语言学校：学费4~6万/年\n\n警惕声称"零费用"但实际收高额押金的中介。'},
+  {k:['最快','多久','多长时间','时间','周期','准备','出发','速度','多久能去'],a:'从决定到实际出发的大致周期：\n\n• 有学历+N2的人文科：2~4个月\n• IT技术人员：2~4个月\n• 特定技能签证：4~6个月\n• 研修生：3~5个月\n• 语言学校过渡：约1年\n\n不存在"明天就走"的合法途径。所有正规签证都需要准备材料、面试、审批等流程。'},
+  {k:['中介','靠谱','怎么选','判断','骗子','被骗','黑中介','如何辨别','不靠谱'],a:'判断中介是否靠谱的三步核查法：\n\n1. 查商务部官网是否有《对外劳务合作经营资格证书》\n2. 要求出示日本接收企业的真实信息（公司名、地址、联系方式）\n3. 合同必须中日双语对照，逐字阅读\n\n危险信号：收费前热情似火、收费后失联；只收现金不留凭据；承诺包过/百分百成功；合同只有中文版。\n\n如果遇到这些情况，请立刻停止合作。'},
+  {k:['工资','薪水','收入','月薪','赚多少钱','存钱','能存多少','一个月','薪资','待遇'],a:'在日本的收入因签证类型和个人条件差异较大：\n\n• 特定技能签证：月薪15~25万日元（约7500~12500元RMB），扣除生活成本后月存6~12万日元（约3000~6000元RMB）\n• 人文知识国际业务：月薪25~45万日元\n• IT行业：25~50万日元\n• 研修生：月薪10~16万日元（最低标准）\n\n第一年开销较大（初期费用、安家费），之后存钱会明显增多。'},
+  {k:['特定技能','特技','SSW','新设','热门'],a:'特定技能签证是2019年新设的工作签证，是目前赴日打工最热门的路径之一。\n\n优势：\n• 日语只要求N4（入门级别）\n• 不强制本科学历\n• 年龄范围宽泛（18~45岁）\n• 涵盖14类热门工种\n\n热门工种包括：餐饮服务、介护、建筑清洁、食品加工、农林水产、机械制造、电子电气、建筑、造船、汽车维修、航空、住宿服务等。\n\n办理周期通常4~6个月，总费用约1.5~3万元人民币。'},
+  {k:['研修','技能实习','研修生','劳务','出国打工','农民工'],a:'技能实习制度（俗称"研修"）是最具争议的赴日方式。\n\n注意事项：\n• 务必核实派遣机构是否持有商务部《对外劳务合作经营资格证书》\n• 不要相信"零费用月入三万"的宣传——这是骗局\n• 实际月薪约10~16万日元，属于各签证类型中较低的\n• 合同期通常为3年（最长5年）\n\n虽然门槛低（几乎无学历/语言要求），但权益保障较弱。建议作为最后选项考虑。'},
+  {k:['IT','程序员','工程师','开发','计算机','技术','码农'],a:'日本IT行业长期缺人，对中国技术人员需求量大。\n\n三种进入方式：\n\n1. 直聘：通过招聘平台直接应聘日本IT公司\n2. 派遣：通过IT人才中介（如Levtech、Skywork）匹配岗位\n3. 远程接单：在国内远程为日本公司工作\n\n要求：\n• 有一定编程能力（Java/前端/后端均可）\n• 日语N3或英语流利可补足\n• 费用：0~2万（中介免费的情况很多）\n• 月薪：25~50万日元\n\n目前性价比最高的路径之一。'},
+  {k:['N4','N3','N2','N1','日语等级','日语考试','JLPT'],a:'日语能力考试（JLPT）等级说明：\n\n• N5/N4：入门级，日常基本交流\n• N3：中级，可以进行一般对话\n• N2：中高级，大多数工作的最低要求\n• N1：最高级，接近母语水平\n\n赴日工作所需日语：\n• 特定技能签证：N4即可（学2~4个月）\n• 人文签：通常需要N2以上\n• IT岗位：可用英语代替，或N3起步\n• 研修生：几乎无要求\n\n建议根据目标签证类型来规划日语学习的投入程度。'},
+  {k:['英语','不会英语','英语不好','用不用学英语'],a:'赴日工作中英语的作用有限但不是没用。\n\n可以用英语替代日语的场景：\n• IT行业（尤其是外企和国际化团队）\n• 部分外资企业在日本的分公司\n• 部分英语教学岗位\n\n大部分日本工作还是以日语为主要沟通语言。如果你的英语不错但日语不行，优先考虑IT行业的英语友好岗位。\n\n结论：英语是加分项，但不是必需项。除非走IT英语岗，否则还是建议学一些基础日语。'},
+  {k:['年龄','太老了','年龄限制','多大','35','40','超龄'],a:'各签证类型的年龄限制大致如下：\n\n• 特定技能签证：18~45岁（最宽松）\n• 人文知识国际业务：一般要求35岁以下（优秀者可放宽）\n• IT技术：35岁以下较佳，有经验者可放宽到40+\n• 技能实习：一般40岁以下\n• 语言学校：无明显年龄上限\n\n如果你超过35岁，特定技能签证和语言学校路径是最可行的选择。'},
+  {k:['学历','大专','本科','高中','没上过大学','没学历','文凭'],a:'学历要求按签证类型区分：\n\n• 特定技能签证：不强制学历（最大优势！）\n• 人文知识国际业务：本科及以上（硬性要求）\n• IT技术：看重能力多于学历，但有本科学位更有竞争力\n• 技能实习：无硬性要求\n• 语言学校：无硬性要求\n\n如果你没有本科学历，特定技能签证和IT派遣是最好的选择。'},
+  {k:['推荐','哪个好','最好','应该选','哪条路','怎么选','选择','建议','第一步'],a:'选择赴日路径的建议：\n\n【最优选】有IT经验 → IT技术派遣（收入最高、费用最低）\n\n【次优选】有本科学历+N2 → 人文签直聘（稳定正规）\n\n【大众选】零基础普通人 → 特定技能签证（门槛低、工种多）\n\n【兜底选】预算极低+无学历 → 技能实习（需谨慎选择中介）\n\n【慢速稳妥】有钱有时间 → 语言学校过渡（在日本找机会更多）\n\n建议你使用页面中的"路线测评"功能，根据自身情况获取个性化推荐。'}
+];
+
+function aiSend(){
+  var input=document.getElementById('aiInput');
+  var q=input.value.trim();
+  if(!q)return;
+  input.value='';
+
+  // 显示用户问题
+  var msgBox=document.getElementById('aiMsg');
+  var welcome=msgBox.querySelector('.ai-welcome');
+  if(welcome)welcome.remove();
+
+  msgBox.innerHTML+='<div class="ai-bubble"><div class="ai-q">Q: '+q+'</div></div>';
+
+  // 匹配回答
+  var ql=q.toLowerCase();
+  var answer='抱歉，这个问题我暂时没有现成答案。你可以试试问以下话题：\n• 费用/预算\n• 日语要求\n• 中介选择\n• 工资收入\n• 各签证对比\n• 年龄/学历限制\n• 推荐路径';
+  for(var i=0;i<aiKB.length;i++){
+    for(var j=0;j<aiKB[i].k.length;j++){
+      if(ql.indexOf(aiKB[i].k[j])!==-1){
+        answer=aiKB[i].a;break;
+      }
+    }
+    if(answer!==aiKB[i].a && i===aiKB.length-1)break;
+  }
+
+  // 延迟显示回答，模拟思考
+  setTimeout(function(){
+    msgBox.innerHTML+='<div class="ai-bubble"><div class="ai-a">'+answer.replace(/\n/g,'<br>')+'</div></div>';
+    msgBox.scrollTop=msgBox.scrollHeight;
+  },400);
+  msgBox.scrollTop=msgBox.scrollHeight;
+}
+
+// ========== 测评 ==========
+var ans={},step=0,total=5;
+function pick(el,k,v){
+  el.parentElement.querySelectorAll('.qop').forEach(function(x){x.classList.remove('sel')});
+  el.classList.add('sel');
+  ans[k]=v;
+}
+function showS(i){
+  step=i;
+  document.querySelectorAll('.qs').forEach(function(s,j){s.classList.toggle('on',j===i)});
+  document.getElementById('qpf').style.width=((i+1)/total*100)+'%';
+  document.getElementById('qPrev').style.visibility=i>0?'visible':'hidden';
+  document.getElementById('qNext').textContent=i===total-1?'查看结果':'下一步';
+}
+function qNext(){if(step<total-1)showS(step+1);else calc()}
+function qPrev(){if(step>0)showS(step-1)}
+function calc(){
+  var a=ans,res=[];
+  D.rules.forEach(function(r){
+    var sc=r.baseScore;
+    if(a[2]==='m'||a[2]==='h')sc+=r.bB;
+    if(a[2]==='z0')sc+=r.zBP;
+    if(a[3]==='y')sc+=r.aB;
+    if(r.name==='人文签'){if(a[1]!=='b')sc-=30;if(a[0]!=='n2')sc-=25}
+    if(r.name==='IT技术'&&a[4]==='no')sc-=35;
+    if(r.name==='特定技能'&&a[4]==='ye')sc+=8;
+    if(r.name==='研修兜底'){if(a[1]!=='n')sc-=15;if(a[2]==='z0')sc-=10}
+    if(r.name==='语言学校'){if(a[2]==='h'||a[2]==='m')sc+=5;else sc-=15}
+    res.push({name:r.name,score:Math.max(0,Math.min(100,sc)),cond:r.cond});
+  });
+  res.sort(function(x,y){return y.score-x.score});
+  var top=res[0].score,vEl=document.getElementById('rv'),cls='',txt='';
+  if(top>=85){cls='vb';txt='非常适合！这条路很适合你的条件'}
+  else if(top>=70){cls='vg';txt='比较适合，可以重点考虑'}
+  else if(top>=50){cls='vf';txt='一般般，可能需要提升一些条件'}
+  else{cls='vp';txt='目前条件不太匹配，建议先提升'}
+
+  document.getElementById('rs').textContent=top+' 分';
+  vEl.textContent=txt;vEl.className='rv '+cls;
+
+  var rh='';
+  res.forEach(function(r){
+    var tc='',tt='';
+    if(r.score>=80){tc='rt-g';tt='强烈推荐此路线'}
+    else if(r.score>=60){tc='rt-y';tt='可以考虑，补充条件后更好'}
+    else{tc='rt-r';tt='不太推荐，条件差距较大'};
+    rh+='<div class="rc"><div class="rn">'+r.name+'<span class="rn-sc">'+r.score+'分</span></div><div class="rd">适用：'+r.cond+'</div><div class="rt '+tc+'">'+tt+'</div></div>';
+  });
+  document.getElementById('rr').innerHTML=rh;
+  document.querySelector('.qb').style.display='none';
+  document.getElementById('rb').style.maxWidth='600px';document.getElementById('rb').style.margin='0 auto';
+  document.getElementById('rb').classList.add('on');
+}
+function resetQ(){
+  ans={};showS(0);
+  document.querySelectorAll('.qop').forEach(function(o){o.classList.remove('sel')});
+  document.querySelector('.qb').style.display='block';
+  document.getElementById('rb').classList.remove('on');
+}
+
+// ========== BGM ==========
+var bgmOn=false,audioEl=null;
+function togBgm(){
+  audioEl=document.getElementById('bgmAudio');
+  var btn=document.getElementById('bgmBtn');
+  if(bgmOn){
+    audioEl.pause();
+    btn.textContent='▶';
+    btn.classList.remove('on');
+    bgmOn=false;
+  }else{
+    audioEl.volume=document.getElementById('bgmVol').value/100;
+    audioEl.play().then(function(){
+      btn.textContent='⏸';
+      btn.classList.add('on');
+      bgmOn=true;
+      document.querySelector('.bgm-tip').textContent='正在播放...';
+    }).catch(function(e){
+      alert('无法播放音乐\n\n可能原因：\n• 音乐链接失效\n• 浏览器阻止了自动加载\n\n请检查网络连接后重试。');
+    });
+  }
+}
+function setVol(v){if(audioEl)audioEl.volume=v/100}
+
+// ========== 管理后台入口（隐藏：连续点击logo 5次）==========
+var _ac=0,_at=null;
+document.getElementById('adminTrigger').onclick=function(){
+  // 正常功能：回到顶部
+  window.scrollTo({top:0,behavior:'smooth'});
+  // 隐藏功能：连点计数
+  _ac++;
+  clearTimeout(_at);
+  _at=setTimeout(function(){_ac=0},4000);
+  if(_ac>=5){
+    _ac=0;clearTimeout(_at);
+    var pw=prompt('请输入管理员密码：');
+    if(pw!==null){
+      var ok=(pw==='churitong2026');
+      try{ok=(pw===(localStorage.getItem('ct_pwd')||'churitong2026'))}catch(e){}
+      if(ok){window.location.href='admin.html'}else{alert('密码错误')}
+    }
+  }
+};
+
+// ========== 导航工具 ==========
+function go(id){
+  if(id==='top'){window.scrollTo({top:0,behavior:'smooth'});return}
+  var el=document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  document.querySelectorAll('.nl').forEach(function(l){l.classList.remove('on')});
+  var al=document.querySelector(".nl[onclick*='"+id+"']");
+  if(al)al.classList.add('on');
+}
+
+// ========== 初始化 ==========
+ld();rStats();rVisas();rFaq();rCh();
+// 入场动画
+var obs=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}});
+},{threshold:0.08});
+setTimeout(function(){
+  var sb=document.getElementById('sb');
+  if(sb){sb.classList.add('vis');obs.observe(sb)}
+},300);
+</script>
+</body>
+</html>

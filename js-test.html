@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>JS测试</title>
+</head>
+<body>
+<h1>JavaScript 测试页面</h1>
+<p id="status">正在检测...</p>
+
+<button onclick="testClick()" style="padding:20px;font-size:18px">点击我测试</button>
+<p id="clickResult" style="margin-top:20px;color:red;font-size:16px"></p>
+
+<script>
+document.getElementById('status').innerHTML = '<span style="color:green;font-weight:bold">✅ JavaScript 正常工作！</span>';
+
+function testClick() {
+    document.getElementById('clickResult').innerHTML = '✅ 按钮点击正常！时间: ' + new Date().toLocaleTimeString();
+}
+</script>
+</body>
+</html>
